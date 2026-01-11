@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bot0x.com</title>
+    <meta name="description" content="bot0x.com — Where AI meets on-chain intelligence. Reserved for strategic development.">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            line-height: 1.6; 
+            color: #ffffff; 
+            background: linear-gradient(135deg, #030208 0%, #0a0612 100%);
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 20px; 
+            text-align: center; 
+            position: relative; 
+            overflow-x: hidden; 
+        }
+        .light-effect { 
+            position: absolute; 
+            top: 50%; 
+            left: 50%; 
+            width: min(120vw, 1000px); 
+            height: min(120vh, 1000px); 
+            background: radial-gradient(
+                circle at center,
+                rgba(176, 96, 255, 0.12) 0%,
+                rgba(64, 192, 255, 0.08) 30%,
+                transparent 70%
+            );
+            transform: translate(-50%, -50%); 
+            pointer-events: none; 
+            z-index: -1; 
+        }
+        .container { 
+            max-width: 760px; 
+            width: 100%; 
+            padding: 70px 40px; 
+            background: rgba(8, 5, 18, 0.92);
+            backdrop-filter: blur(16px); 
+            border-radius: 28px; 
+            box-shadow: 
+                0 25px 80px rgba(0, 0, 0, 0.7),
+                0 0 0 1px rgba(176, 96, 255, 0.3),
+                inset 0 0 20px rgba(64, 192, 255, 0.1);
+            border: 1px solid rgba(176, 96, 255, 0.2); 
+            z-index: 1; 
+        }
+        h1 { 
+            font-size: clamp(3.8rem, 10vw, 6.6rem);
+            font-weight: 300; 
+            letter-spacing: 0.05em; 
+            margin-bottom: 25px; 
+            opacity: 0.98; 
+            text-transform: lowercase; 
+            color: #d0b0ff;
+            font-feature-settings: "liga" off;
+            transform: skewX(-3deg); /* 微倾斜，增加动感 */
+            transition: transform 0.3s ease;
+        }
+        h1:hover {
+            transform: skewX(0deg);
+        }
+        .domain { display: inline-block; transition: opacity 0.3s ease; }
+        .domain:hover { opacity: 0.85; }
+        p { 
+            font-size: clamp(1.15rem, 4.2vw, 1.5rem); 
+            opacity: 0.85; 
+            max-width: 640px; 
+            margin: 0 auto 45px; 
+            line-height: 1.8; 
+            color: #a0d0ff;
+            font-style: italic;
+        }
+        .tagline {
+            font-size: clamp(1rem, 3.8vw, 1.35rem);
+            opacity: 0.75;
+            margin-top: 10px;
+            color: #b080ff;
+        }
+        .note-section { 
+            background: rgba(14, 9, 26, 0.45); 
+            border-radius: 18px; 
+            padding: 28px; 
+            margin: 45px 0; 
+            border: 1px solid rgba(176, 96, 255, 0.25); 
+        }
+        .note-text { 
+            font-size: 0.95rem; 
+            opacity: 0.7; 
+            line-height: 1.8; 
+            color: #90a0c8;
+            text-align: left;
+            font-family: 'SF Mono', monospace;
+        }
+        .contact-section { margin-top: 45px; }
+        .email-link { 
+            font-size: 1.45rem; 
+            color: #b060ff; 
+            text-decoration: none; 
+            font-family: 'Courier New', monospace; 
+            padding: 12px 26px; 
+            background: rgba(176, 96, 255, 0.1); 
+            border-radius: 12px; 
+            display: inline-block; 
+            border: 1px solid rgba(176, 96, 255, 0.4); 
+            transition: all 0.3s ease; 
+        }
+        .email-link:hover { 
+            background: rgba(176, 96, 255, 0.25); 
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 10px 25px rgba(176, 96, 255, 0.3); 
+        }
+        .contact-note { 
+            font-size: 0.92rem; 
+            opacity: 0.65; 
+            margin-top: 18px; 
+            font-style: italic; 
+            color: #8070a8;
+        }
+        .footer { 
+            position: absolute; 
+            bottom: 30px; 
+            font-size: 0.82rem; 
+            opacity: 0.4; 
+            width: 100%; 
+            text-align: center; 
+            color: #605088;
+            font-family: 'SF Mono', monospace;
+        }
+        @media (max-width: 768px) { 
+            .container { padding: 50px 30px; margin: 20px; } 
+            .email-link { font-size: 1.25rem; } 
+            h1 { 
+                font-size: clamp(3.2rem, 12vw, 5.2rem);
+                transform: skewX(-2deg);
+            }
+            p { font-size: clamp(1.05rem, 4.5vw, 1.4rem); }
+        }
+    </style>
+</head>
+<body>
+    <div class="light-effect"></div>
+    <div class="container">
+        <h1><span class="domain">bot0x.com</span></h1>
+        <p>Autonomous agents meet on-chain execution.</p>
+        <div class="tagline">AI • Blockchain • Protocol Layer</div>
+        
+        <!-- 低调中性免责声明 -->
+        <div class="note-section">
+            <div class="note-text">
+                This domain uses "0x" as a common developer notation for hexadecimal values and smart contract addresses. 
+                It is not affiliated with any specific protocol or project. Reserved for future development.
+            </div>
+        </div>
+        
+        <!-- 联系方式 -->
+        <div class="contact-section">
+            <a href="#" class="email-link" aria-label="Send email">
+                <span id="email-display">joshua369x@gmail.com</span>
+            </a>
+            <div class="contact-note">
+                For strategic inquiries only.
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        © <span id="currentYear"></span> bot0x.com — All rights reserved.
+    </div>
+
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+        const email = 'joshua369x' + '@' + 'gmail.com';
+        const subject = '?subject=Inquiry: bot0x.com';
+        const mailto = 'mailto:' + email + subject;
+        document.querySelector('.email-link').href = mailto;
+        document.getElementById('email-display').textContent = email;
+    </script>
+</body>
+</html>
