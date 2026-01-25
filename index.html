@@ -75,7 +75,6 @@
         .bot-part { color: #fff; text-shadow: 0 0 25px rgba(255,255,255,0.2); }
         .x-part { color: var(--eth-purple); font-family: 'JetBrains Mono'; font-weight: 400; }
 
-        /* THE NEW CORE STATEMENT */
         .core-statement {
             font-family: 'Space Grotesk', sans-serif;
             font-size: 1.3rem; margin-bottom: 2rem;
@@ -110,8 +109,10 @@
         .card {
             background: var(--glass-bg); border: 1px solid var(--border-base);
             padding: 2rem; border-radius: 6px; position: relative; overflow: hidden;
-            transition: 0.3s; display: flex; flex-direction: column; backdrop-filter: blur(15px);
+            transition: all 0.2s ease-out; display: flex; flex-direction: column; backdrop-filter: blur(15px);
+            cursor: pointer;
         }
+        
         /* Mirror Laser Effect */
         .card::before {
             content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
@@ -120,10 +121,14 @@
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
         }
-        .card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.2); }
         
-        .card.defi:hover { border-color: var(--money-green); box-shadow: 0 0 20px rgba(0, 255, 157, 0.1); }
-        .card.x402:hover { border-color: var(--alert-red); box-shadow: 0 0 20px rgba(255, 51, 102, 0.15); }
+        .card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.3); }
+
+        /* --- ACTIVE STATES (Triggered by Click) --- */
+        .card.active-green { border-color: var(--money-green) !important; box-shadow: 0 0 30px rgba(0, 255, 157, 0.4) !important; transform: scale(1.02); }
+        .card.active-red { border-color: var(--alert-red) !important; box-shadow: 0 0 30px rgba(255, 51, 102, 0.4) !important; transform: scale(1.02); }
+        .card.active-purple { border-color: var(--eth-purple) !important; box-shadow: 0 0 30px rgba(140, 82, 255, 0.4) !important; transform: scale(1.02); }
+        .card.active-cyan { border-color: var(--ai-cyan) !important; box-shadow: 0 0 30px rgba(0, 243, 255, 0.4) !important; transform: scale(1.02); }
 
         .card-header { display: flex; align-items: center; gap: 15px; margin-bottom: 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 1rem; z-index: 1; }
         .card-title { font-family: 'Space Grotesk'; font-size: 1.2rem; font-weight: 700; color: #fff; }
@@ -132,26 +137,21 @@
         /* ANIMATION ICONS */
         .anim-icon { width: 40px; height: 40px; position: relative; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.3); border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); }
 
-        /* 1. Wallet */
+        /* Icon CSS (Same as before) */
         .wallet-shape { width: 20px; height: 16px; border: 2px solid var(--eth-purple); border-radius: 2px; position: relative; }
         .coin { width: 6px; height: 6px; background: var(--money-green); border-radius: 50%; position: absolute; top: -4px; right: -4px; animation: drop-coin 1.5s infinite; }
         @keyframes drop-coin { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(10px); opacity: 0; } }
-        /* 2. X402 */
         .error-code { font-family: 'JetBrains Mono'; font-size: 10px; color: var(--alert-red); animation: blink-fast 0.5s infinite alternate; }
         @keyframes blink-fast { from { opacity: 1; } to { opacity: 0.5; } }
-        /* 3. AI DeFi */
         .chart-line { width: 24px; height: 16px; border-left: 2px solid var(--money-green); border-bottom: 2px solid var(--money-green); position: relative; }
         .bar { position: absolute; bottom: 0; width: 4px; background: #fff; animation: grow 1s infinite alternate; }
         .b1 { left: 2px; height: 40%; } .b2 { left: 8px; height: 80%; animation-delay: 0.2s; } .b3 { left: 14px; height: 60%; animation-delay: 0.4s; }
         @keyframes grow { from { transform: scaleY(0.5); transform-origin: bottom; } to { transform: scaleY(1); transform-origin: bottom; } }
-        /* 4. DAO */
         .vote-circle { width: 20px; height: 20px; border: 2px solid var(--ai-cyan); border-radius: 50%; border-top-color: transparent; animation: spin 2s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
-        /* 5. Smart Contract */
         .contract-doc { width: 16px; height: 22px; border: 2px solid #fff; position: relative; overflow: hidden; }
         .scan-line { width: 100%; height: 2px; background: var(--ai-cyan); position: absolute; top: 0; animation: scan 1.5s infinite linear; }
         @keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
-        /* 6. NFT */
         .gem { width: 16px; height: 16px; background: var(--eth-purple); transform: rotate(45deg); animation: pulse-gem 2s infinite; }
         @keyframes pulse-gem { 0% { transform: rotate(45deg) scale(0.8); opacity: 0.7; } 50% { transform: rotate(45deg) scale(1.1); opacity: 1; box-shadow: 0 0 10px var(--eth-purple); } 100% { transform: rotate(45deg) scale(0.8); opacity: 0.7; } }
 
@@ -178,7 +178,7 @@
         .btn { padding: 1rem; text-decoration: none; text-transform: uppercase; font-weight: 700; font-family: 'JetBrains Mono'; letter-spacing: 1px; transition: 0.3s; border: 1px solid; display: block; margin-top: auto; }
         .btn-single { color: #888; border-color: #444; }
         .btn-single:hover { color: #fff; border-color: #fff; background: rgba(255,255,255,0.05); }
-        .btn-bundle { background: var(--ai-cyan); color: #000; border-color: var(--ai-cyan); }
+        .btn-bundle { background: var(--ai-cyan); color: #000; border-color: var(--ai-cyan); cursor: pointer; }
         .btn-bundle:hover { background: #fff; color: #000; box-shadow: 0 0 20px var(--ai-cyan); }
 
         footer { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; color: #666; font-size: 0.8rem; }
@@ -200,7 +200,6 @@
                     <span class="bot-part">bot</span><span class="x-part">0x</span>
                 </div>
             </div>
-            <!-- STATEMENT ADDED HERE -->
             <p class="core-statement">"AI's native currency lies hidden within Stablecoins and Blockchain."</p>
         </header>
 
@@ -213,7 +212,7 @@
             </p>
         </div>
 
-        <!-- NEW TOKEN STRIP -->
+        <!-- TOKEN STRIP -->
         <div class="token-strip">
             <div class="token-item"><strong>ETH</strong> (Gas)</div>
             <div class="token-item"><strong>ZRX</strong> (Protocol)</div>
@@ -222,56 +221,56 @@
             <div class="token-item"><strong>SOL</strong> (Speed)</div>
         </div>
 
-        <!-- 6 SECTOR MATRIX -->
+        <!-- 6 SECTOR MATRIX (Clickable Interactions) -->
         <div class="grid">
             
-            <!-- 1. Agent Wallets -->
-            <div class="card">
+            <!-- 1. Agent Wallets (PURPLE) -->
+            <div class="card" onclick="flashCard(this, 'active-purple')">
                 <div class="card-header">
                     <div class="anim-icon"><div class="wallet-shape"><div class="coin"></div></div></div>
                     <div class="card-title">Autonomous Wallets</div>
                 </div>
-                <p class="card-desc">Crypto wallets controlled by AI Agents (MPC/Account Abstraction), allowing robots to hold assets without human sign-off.</p>
+                <p class="card-desc">Crypto wallets controlled by AI Agents (MPC/Account Abstraction), allowing robots to hold assets.</p>
             </div>
 
-            <!-- 2. AI DeFi (UPDATED) -->
-            <div class="card defi">
+            <!-- 2. AI DeFi (GREEN) -->
+            <div class="card" onclick="flashCard(this, 'active-green')">
                 <div class="card-header">
                     <div class="anim-icon"><div class="chart-line"><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div></div></div>
                     <div class="card-title" style="color:var(--money-green)">AI DeFi / AgentFi</div>
                 </div>
-                <p class="card-desc"><strong>Yield Automation.</strong> AI Agents autonomously moving liquidity between protocols (Uniswap/Aave) to maximize yield 24/7.</p>
+                <p class="card-desc"><strong>Yield Automation.</strong> AI Agents autonomously moving liquidity between protocols to maximize yield 24/7.</p>
             </div>
 
-            <!-- 3. Protocol X402 -->
-            <div class="card x402">
+            <!-- 3. Protocol X402 (RED) -->
+            <div class="card" onclick="flashCard(this, 'active-red')">
                 <div class="card-header">
                     <div class="anim-icon"><div class="error-code">X402</div></div>
                     <div class="card-title" style="color:var(--alert-red)">Protocol X402</div>
                 </div>
-                <p class="card-desc">The "Payment Required" standard for the AI web. Machine-to-Machine (M2M) micropayments for API access and compute.</p>
+                <p class="card-desc">The "Payment Required" standard for the AI web. M2M micropayments for API access and compute.</p>
             </div>
 
-            <!-- 4. DAO Governance -->
-            <div class="card">
+            <!-- 4. DAO Governance (CYAN) -->
+            <div class="card" onclick="flashCard(this, 'active-cyan')">
                 <div class="card-header">
                     <div class="anim-icon"><div class="vote-circle"></div></div>
                     <div class="card-title">Bot Governance</div>
                 </div>
-                <p class="card-desc">AI Delegates participating in DAO voting, analyzing proposals instantly and voting based on mathematical utility.</p>
+                <p class="card-desc">AI Delegates participating in DAO voting, analyzing proposals instantly based on utility functions.</p>
             </div>
 
-            <!-- 5. Security -->
-            <div class="card">
+            <!-- 5. Security (CYAN) -->
+            <div class="card" onclick="flashCard(this, 'active-cyan')">
                 <div class="card-header">
                     <div class="anim-icon"><div class="contract-doc"><div class="scan-line"></div></div></div>
                     <div class="card-title">Sentinel AI</div>
                 </div>
-                <p class="card-desc">Real-time security bots scanning the Mempool and Smart Contracts for exploits before they can be executed.</p>
+                <p class="card-desc">Real-time security bots scanning the Mempool and Smart Contracts for exploits before execution.</p>
             </div>
 
-            <!-- 6. Generative Assets -->
-            <div class="card">
+            <!-- 6. Generative Assets (PURPLE) -->
+            <div class="card" onclick="flashCard(this, 'active-purple')">
                 <div class="card-header">
                     <div class="anim-icon"><div class="gem"></div></div>
                     <div class="card-title">Generative Assets</div>
@@ -299,7 +298,8 @@
                     $70,000
                 </div>
                 <p style="font-size:0.8rem; color:#aaa; margin-bottom:1rem;">Dominate the intersection of AI and Web3.</p>
-                <a href="mailto:joshua369x@gmail.com?subject=Bot0x%20Bundle%20Inquiry" class="btn btn-bundle">Acquire Bundle</a>
+                <!-- JS Copy Logic -->
+                <a href="javascript:void(0)" onclick="copyBundleEmail(this)" class="btn btn-bundle">Acquire Bundle</a>
             </div>
 
             <div class="price-card">
@@ -313,7 +313,7 @@
 
         <footer>
             <p>
-                CONTACT BROKER: <span class="email-copy" onclick="copyEmail(this)">joshua369x@gmail.com</span>
+                CONTACT BROKER: <span class="email-copy" onclick="copyBundleEmail(this)">joshua369x@gmail.com</span>
             </p>
             <p style="margin-top:1rem; opacity:0.5;">
                 &copy; 2026 Bot0x Protocols. The Future of Machine Finance.
@@ -323,7 +323,51 @@
     </div>
 
     <script>
-        /* --- BACKGROUND ANIMATION --- */
+        /* --- FLASH CARD INTERACTION --- */
+        function flashCard(element, activeClass) {
+            // Remove active class from all cards first
+            document.querySelectorAll('.card').forEach(c => {
+                c.classList.remove('active-green', 'active-red', 'active-purple', 'active-cyan');
+            });
+            
+            // Add the specific class to the clicked card
+            element.classList.add(activeClass);
+            
+            // Remove it after 1 second for a "flash" effect (optional, or keep it)
+            // Uncomment next line if you want it to fade out
+            setTimeout(() => element.classList.remove(activeClass), 1000);
+        }
+
+        /* --- BUNDLE EMAIL COPY --- */
+        function copyBundleEmail(btn) {
+            navigator.clipboard.writeText("joshua369x@gmail.com");
+            
+            // If it's the button
+            if(btn.classList.contains('btn-bundle')) {
+                const originalText = btn.innerText;
+                btn.innerText = "EMAIL COPIED!";
+                btn.style.background = "#fff";
+                btn.style.color = "#000";
+                
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.background = "var(--ai-cyan)";
+                    btn.style.color = "#000";
+                }, 2000);
+            } 
+            // If it's the footer text
+            else {
+                const originalText = btn.innerText;
+                btn.innerText = "[ COPIED ]";
+                btn.style.color = "#00ff9d";
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.color = "#666";
+                }, 2000);
+            }
+        }
+
+        /* --- BACKGROUND --- */
         const canvas = document.getElementById('hash-canvas');
         const ctx = canvas.getContext('2d');
         let width, height;
@@ -341,7 +385,6 @@
             ctx.font = "14px 'JetBrains Mono'";
             for(let i=0; i<drops.length; i++) {
                 const text = chars.charAt(Math.floor(Math.random()*chars.length));
-                // Colors: Green for money, Cyan for AI, Purple for 0x
                 const rand = Math.random();
                 if(rand > 0.98) ctx.fillStyle = "#00ff9d"; 
                 else if(rand > 0.95) ctx.fillStyle = "#00f3ff"; 
@@ -352,13 +395,6 @@
             }
         }
         setInterval(draw, 50);
-
-        function copyEmail(span) {
-            navigator.clipboard.writeText("joshua369x@gmail.com");
-            const original = span.innerText;
-            span.innerText = "[ COPIED ]"; span.style.color = "#00ff9d"; span.style.borderColor = "#00ff9d";
-            setTimeout(() => { span.innerText = original; span.style.color = "#666"; span.style.borderColor = "#666"; }, 2000);
-        }
     </script>
 </body>
 </html>
