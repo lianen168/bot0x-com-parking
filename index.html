@@ -3,185 +3,429 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>bot0x.com</title>
-    <meta name="description" content="bot0x.com — Where AI meets on-chain intelligence. Reserved for strategic development.">
+    <title>Bot0x | The Protocol of Agent Economy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Fonts: Space Grotesk (Web3 feel), JetBrains Mono (Code), Rajdhani (UI) -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Rajdhani:wght@300;500;600;700&family=Space+Grotesk:wght@300;600;700&display=swap" rel="stylesheet">
+    
     <style>
+        :root {
+            --bg-deep: #030305;
+            
+            /* The Bot0x Palette */
+            --eth-purple: #8c52ff;    /* Web3 / 0x */
+            --ai-cyan: #00f3ff;       /* AI / Bot */
+            --gas-green: #00ff9d;     /* Transaction / Value */
+            --alert-red: #ff3366;     /* Protocol X402 */
+            
+            --glass-bg: rgba(20, 20, 30, 0.6);
+            --border-base: rgba(255, 255, 255, 0.1);
+        }
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { 
-            font-family: 'SF Mono', 'Menlo', 'Monaco', 'Consolas', monospace, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
-            line-height: 1.6; 
-            color: #ffffff; 
-            background: linear-gradient(135deg, #030208 0%, #0a0612 100%);
-            min-height: 100vh; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            justify-content: center; 
-            padding: 20px; 
-            text-align: center; 
-            position: relative; 
-            overflow-x: hidden; 
+
+        body {
+            background-color: var(--bg-deep);
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
         }
-        .light-effect { 
-            position: absolute; 
-            top: 50%; 
-            left: 50%; 
-            width: min(120vw, 1000px); 
-            height: min(120vh, 1000px); 
-            background: radial-gradient(
-                circle at center,
-                rgba(176, 96, 255, 0.12) 0%,
-                rgba(64, 192, 255, 0.08) 30%,
-                transparent 70%
-            );
-            transform: translate(-50%, -50%); 
-            pointer-events: none; 
-            z-index: -1; 
+
+        /* --- BACKGROUND: HASH STREAM --- */
+        #hash-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            opacity: 0.3;
         }
-        .container { 
-            max-width: 760px; 
-            width: 100%; 
-            padding: 70px 40px; 
-            background: rgba(8, 5, 18, 0.92);
-            backdrop-filter: blur(16px); 
-            border-radius: 28px; 
-            box-shadow: 
-                0 25px 80px rgba(0, 0, 0, 0.7),
-                0 0 0 1px rgba(176, 96, 255, 0.3),
-                inset 0 0 20px rgba(64, 192, 255, 0.1);
-            border: 1px solid rgba(176, 96, 255, 0.2); 
-            z-index: 1; 
+        
+        /* Grid Overlay */
+        .grid-net {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(140, 82, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(140, 82, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            mask-image: radial-gradient(circle at 50% 50%, black 40%, transparent 90%);
         }
-        h1 { 
-            font-size: clamp(3.8rem, 10vw, 6.6rem);
-            font-weight: 300; 
-            letter-spacing: 0.05em; 
-            margin-bottom: 25px; 
-            opacity: 0.98; 
-            text-transform: lowercase; 
-            color: #d0b0ff;
-            font-feature-settings: "liga" off;
-            transform: skewX(-3deg); /* 微倾斜，增加动感 */
-            transition: transform 0.3s ease;
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+            flex-grow: 1;
+            position: relative;
+            z-index: 10;
         }
-        h1:hover {
-            transform: skewX(0deg);
+
+        /* --- HEADER --- */
+        header { text-align: center; margin: 4rem 0 3rem 0; }
+
+        .logo-lockup {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 1.5rem 3rem;
+            border-radius: 4px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 2rem;
+            position: relative;
+            overflow: hidden;
         }
-        .domain { display: inline-block; transition: opacity 0.3s ease; }
-        .domain:hover { opacity: 0.85; }
-        p { 
-            font-size: clamp(1.15rem, 4.2vw, 1.5rem); 
-            opacity: 0.85; 
-            max-width: 640px; 
-            margin: 0 auto 45px; 
-            line-height: 1.8; 
-            color: #a0d0ff;
-            font-style: italic;
+        
+        /* Laser Sweep Effect on Logo */
+        .logo-lockup::after {
+            content: ''; position: absolute; top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: skewX(-25deg); animation: shine-logo 6s infinite;
         }
+        @keyframes shine-logo { 0% { left: -100%; } 20% { left: 200%; } 100% { left: 200%; } }
+
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: clamp(3rem, 6vw, 5rem);
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+        
+        .bot-part { color: #fff; text-shadow: 0 0 20px rgba(255,255,255,0.3); }
+        .x-part { color: var(--eth-purple); font-family: 'JetBrains Mono'; font-weight: 400; }
+        
         .tagline {
-            font-size: clamp(1rem, 3.8vw, 1.35rem);
-            opacity: 0.75;
-            margin-top: 10px;
-            color: #b080ff;
+            font-family: 'JetBrains Mono', monospace;
+            color: #889; font-size: 0.9rem; letter-spacing: 1px;
+            text-transform: uppercase;
         }
-        .note-section { 
-            background: rgba(14, 9, 26, 0.45); 
-            border-radius: 18px; 
-            padding: 28px; 
-            margin: 45px 0; 
-            border: 1px solid rgba(176, 96, 255, 0.25); 
+        
+        .thesis {
+            max-width: 750px; margin: 0 auto 4rem auto; text-align: center;
+            font-size: 1.1rem; line-height: 1.6; color: #ccc;
         }
-        .note-text { 
-            font-size: 0.95rem; 
-            opacity: 0.7; 
-            line-height: 1.8; 
-            color: #90a0c8;
-            text-align: left;
-            font-family: 'SF Mono', monospace;
+        .highlight { color: var(--ai-cyan); font-weight: 600; }
+        .highlight-web3 { color: var(--eth-purple); font-weight: 600; }
+
+        /* --- MATRIX GRID (MIRROR LASER EFFECT) --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
         }
-        .contact-section { margin-top: 45px; }
-        .email-link { 
-            font-size: 1.45rem; 
-            color: #b060ff; 
-            text-decoration: none; 
-            font-family: 'Courier New', monospace; 
-            padding: 12px 26px; 
-            background: rgba(176, 96, 255, 0.1); 
-            border-radius: 12px; 
-            display: inline-block; 
-            border: 1px solid rgba(176, 96, 255, 0.4); 
-            transition: all 0.3s ease; 
+
+        .card {
+            background: var(--glass-bg);
+            border: 1px solid var(--border-base);
+            padding: 2rem;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            display: flex; flex-direction: column;
+            backdrop-filter: blur(15px);
         }
-        .email-link:hover { 
-            background: rgba(176, 96, 255, 0.25); 
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 10px 25px rgba(176, 96, 255, 0.3); 
+
+        /* The Mirror Laser Effect */
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 8px; padding: 1px; 
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0)); 
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor; mask-composite: exclude;
+            pointer-events: none;
         }
-        .contact-note { 
-            font-size: 0.92rem; 
-            opacity: 0.65; 
-            margin-top: 18px; 
-            font-style: italic; 
-            color: #8070a8;
+        
+        .card::after {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(140, 82, 255, 0.15) 0%, transparent 60%);
+            opacity: 0; transform: scale(0.5); transition: 0.5s ease-out;
+            pointer-events: none; z-index: 0;
         }
-        .footer { 
-            position: absolute; 
-            bottom: 30px; 
-            font-size: 0.82rem; 
-            opacity: 0.4; 
-            width: 100%; 
-            text-align: center; 
-            color: #605088;
-            font-family: 'SF Mono', monospace;
+
+        .card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.2); }
+        .card:hover::after { opacity: 1; transform: scale(1); }
+
+        /* Special Border Colors for Specific Cards */
+        .card.x402:hover { border-color: var(--alert-red); box-shadow: 0 0 20px rgba(255, 51, 102, 0.2); }
+        .card.defi:hover { border-color: var(--gas-green); }
+        
+        .card-header { display: flex; align-items: center; gap: 15px; margin-bottom: 1.2rem; z-index: 1; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 1rem; }
+        .card-title { font-family: 'Space Grotesk'; font-size: 1.2rem; font-weight: 700; color: #fff; }
+        .card-desc { font-family: 'Rajdhani'; font-size: 1rem; color: #b0c4de; line-height: 1.5; z-index: 1; }
+
+        /* ANIMATION ICONS */
+        .anim-icon { width: 40px; height: 40px; position: relative; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.3); border-radius: 6px; border: 1px solid rgba(255,255,255,0.1); }
+
+        /* 1. Wallet */
+        .wallet-shape { width: 20px; height: 16px; border: 2px solid var(--eth-purple); border-radius: 2px; position: relative; }
+        .coin { width: 6px; height: 6px; background: var(--gas-green); border-radius: 50%; position: absolute; top: -4px; right: -4px; animation: drop-coin 1.5s infinite; }
+        @keyframes drop-coin { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(10px); opacity: 0; } }
+
+        /* 2. X402 */
+        .error-code { font-family: 'JetBrains Mono'; font-size: 10px; color: var(--alert-red); animation: blink-fast 0.5s infinite alternate; }
+        @keyframes blink-fast { from { opacity: 1; } to { opacity: 0.5; } }
+
+        /* 3. DeFi */
+        .chart-line { width: 24px; height: 16px; border-left: 2px solid var(--gas-green); border-bottom: 2px solid var(--gas-green); position: relative; }
+        .bar { position: absolute; bottom: 0; width: 4px; background: #fff; animation: grow 1s infinite alternate; }
+        .b1 { left: 2px; height: 40%; } .b2 { left: 8px; height: 80%; animation-delay: 0.2s; } .b3 { left: 14px; height: 60%; animation-delay: 0.4s; }
+        @keyframes grow { from { transform: scaleY(0.5); transform-origin: bottom; } to { transform: scaleY(1); transform-origin: bottom; } }
+
+        /* 4. DAO */
+        .vote-circle { width: 20px; height: 20px; border: 2px solid var(--ai-cyan); border-radius: 50%; border-top-color: transparent; animation: spin 2s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* 5. Smart Contract */
+        .contract-doc { width: 16px; height: 22px; border: 2px solid #fff; position: relative; overflow: hidden; }
+        .scan-line { width: 100%; height: 2px; background: var(--ai-cyan); position: absolute; top: 0; animation: scan 1.5s infinite linear; }
+        @keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
+
+        /* 6. NFT/Assets */
+        .gem { width: 16px; height: 16px; background: var(--eth-purple); transform: rotate(45deg); animation: pulse-gem 2s infinite; }
+        @keyframes pulse-gem { 0% { transform: rotate(45deg) scale(0.8); opacity: 0.7; } 50% { transform: rotate(45deg) scale(1.1); opacity: 1; box-shadow: 0 0 10px var(--eth-purple); } 100% { transform: rotate(45deg) scale(0.8); opacity: 0.7; } }
+
+
+        /* --- PRICING SECTION --- */
+        .pricing-wrapper {
+            display: grid; grid-template-columns: 1fr; gap: 2rem; margin-bottom: 3rem;
         }
-        @media (max-width: 768px) { 
-            .container { padding: 50px 30px; margin: 20px; } 
-            .email-link { font-size: 1.25rem; } 
-            h1 { 
-                font-size: clamp(3.2rem, 12vw, 5.2rem);
-                transform: skewX(-2deg);
-            }
-            p { font-size: clamp(1.05rem, 4.5vw, 1.4rem); }
+        @media (min-width: 900px) { .pricing-wrapper { grid-template-columns: 1fr 1.2fr 1fr; } }
+
+        .price-card {
+            background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.1);
+            padding: 2rem; text-align: center; border-radius: 8px;
+            display: flex; flex-direction: column; justify-content: center;
+            transition: 0.3s;
         }
+        .price-card:hover { background: rgba(20,20,30,0.8); border-color: #fff; }
+
+        .bundle-card {
+            background: linear-gradient(135deg, rgba(140, 82, 255, 0.1), rgba(0, 243, 255, 0.1));
+            border: 1px solid var(--ai-cyan);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.05);
+            transform: scale(1.05);
+            z-index: 2;
+        }
+
+        .domain-name { font-family: 'Space Grotesk'; font-size: 1.5rem; color: #fff; margin-bottom: 0.5rem; }
+        .price-val { font-family: 'JetBrains Mono'; font-size: 2rem; font-weight: 700; margin: 1rem 0; color: #fff; }
+        
+        .old-price { text-decoration: line-through; color: #666; font-size: 1.2rem; display: block; margin-bottom: 5px; }
+        
+        .btn {
+            padding: 1rem; text-decoration: none; text-transform: uppercase; font-weight: 700;
+            font-family: 'JetBrains Mono'; letter-spacing: 1px; transition: 0.3s;
+            border: 1px solid; display: block; margin-top: auto;
+        }
+        
+        .btn-single { color: #888; border-color: #444; }
+        .btn-single:hover { color: #fff; border-color: #fff; background: rgba(255,255,255,0.05); }
+        
+        .btn-bundle { background: var(--ai-cyan); color: #000; border-color: var(--ai-cyan); }
+        .btn-bundle:hover { background: #fff; color: #000; box-shadow: 0 0 20px var(--ai-cyan); }
+
+        /* FOOTER */
+        footer {
+            text-align: center; border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem; color: #666; font-size: 0.8rem;
+        }
+        .email-copy { cursor: pointer; border-bottom: 1px dotted #666; transition: 0.3s; }
+        .email-copy:hover { color: var(--ai-cyan); border-color: var(--ai-cyan); }
+
     </style>
 </head>
 <body>
-    <div class="light-effect"></div>
-    <div class="container">
-        <h1><span class="domain">bot0x.com</span></h1>
-        <p>Autonomous agents meet on-chain execution.</p>
-        <div class="tagline">AI • Blockchain • Protocol Layer</div>
-        
-        <!-- 低调中性免责声明 -->
-        <div class="note-section">
-            <div class="note-text">
-                This domain uses "0x" as a common developer notation for hexadecimal values and smart contract addresses. 
-                It is not affiliated with any specific protocol or project. Reserved for future development.
-            </div>
-        </div>
-        
-        <!-- 联系方式 -->
-        <div class="contact-section">
-            <a href="#" class="email-link" aria-label="Send email">
-                <span id="email-display">joshua369x@gmail.com</span>
-            </a>
-            <div class="contact-note">
-                For strategic inquiries only.
-            </div>
-        </div>
-    </div>
 
-    <div class="footer">
-        © <span id="currentYear"></span> bot0x.com — All rights reserved.
+    <canvas id="hash-canvas"></canvas>
+    <div class="grid-net"></div>
+
+    <div class="container">
+        
+        <header>
+            <div class="logo-lockup">
+                <div class="logo-text">
+                    <span class="bot-part">bot</span><span class="x-part">0x</span>
+                </div>
+            </div>
+            <p class="tagline">The Operating System for the Agent Economy</p>
+        </header>
+
+        <div class="thesis">
+            <p>
+                In the Web2 era, humans transacted with humans. In the Web3 era, <span class="highlight">Autonomous Agents</span> transact with smart contracts.
+                <br><br>
+                <strong>Bot0x</strong> is the intersection of AI Robotics and the <span class="highlight-web3">0x Protocol</span> layer. 
+                It represents the infrastructure where bots own wallets, hold assets, and execute the <span style="color:var(--alert-red); font-weight:bold;">X402 Protocol</span> (Payment Required) for machine-to-machine services.
+            </p>
+        </div>
+
+        <!-- 6 SECTOR MATRIX -->
+        <div class="grid">
+            
+            <!-- 1. Agent Wallets -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="anim-icon"><div class="wallet-shape"><div class="coin"></div></div></div>
+                    <div class="card-title">Autonomous Wallets</div>
+                </div>
+                <p class="card-desc">Crypto wallets controlled by AI Agents (MPC/Account Abstraction), allowing robots to hold ETH, stablecoins, and yield.</p>
+            </div>
+
+            <!-- 2. Protocol X402 (CORE CONCEPT) -->
+            <div class="card x402">
+                <div class="card-header">
+                    <div class="anim-icon"><div class="error-code">X402</div></div>
+                    <div class="card-title" style="color:var(--alert-red)">Protocol X402</div>
+                </div>
+                <p class="card-desc">Implementing the HTTP 402 "Payment Required" standard for AI. Agents paying Agents for micro-services, compute, and data API access.</p>
+            </div>
+
+            <!-- 3. DeFi Automation -->
+            <div class="card defi">
+                <div class="card-header">
+                    <div class="anim-icon"><div class="chart-line"><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div></div></div>
+                    <div class="card-title" style="color:var(--gas-green)">Algorithmic Liquidity</div>
+                </div>
+                <p class="card-desc">High-frequency arbitrage bots and liquidity provision agents operating 24/7 on decentralized exchanges (DEX).</p>
+            </div>
+
+            <!-- 4. DAO Governance -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="anim-icon"><div class="vote-circle"></div></div>
+                    <div class="card-title">Bot Governance</div>
+                </div>
+                <p class="card-desc">AI Delegates participating in DAO governance, analyzing proposals, and voting based on optimized utility functions.</p>
+            </div>
+
+            <!-- 5. Smart Contract Auditing -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="anim-icon"><div class="contract-doc"><div class="scan-line"></div></div></div>
+                    <div class="card-title">Sentinel AI</div>
+                </div>
+                <p class="card-desc">Real-time security bots scanning mempool transactions and smart contracts for exploits before they happen.</p>
+            </div>
+
+            <!-- 6. NFT / Asset Gen -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="anim-icon"><div class="gem"></div></div>
+                    <div class="card-title">Generative Assets</div>
+                </div>
+                <p class="card-desc">AI generating and minting NFTs or synthetic assets on-chain, creating value from raw data and algorithms.</p>
+            </div>
+
+        </div>
+
+        <!-- PRICING SECTION -->
+        <div class="pricing-wrapper">
+            
+            <!-- .COM -->
+            <div class="price-card">
+                <div class="domain-name">bot0x.com</div>
+                <div style="font-size:0.8rem; color:#666;">COMMERCIAL ENTITY</div>
+                <div class="price-val">$42,000</div>
+                <a href="https://www.afternic.com/domain/bot0x.com" target="_blank" class="btn btn-single">Buy .COM</a>
+            </div>
+
+            <!-- BUNDLE -->
+            <div class="price-card bundle-card">
+                <div style="color:var(--ai-cyan); font-weight:700; letter-spacing:1px; margin-bottom:1rem;">👑 DOMINANCE BUNDLE</div>
+                <div class="domain-name">.COM + .AI</div>
+                <div class="price-val">
+                    <span class="old-price">$84,000</span>
+                    $70,000
+                </div>
+                <p style="font-size:0.8rem; color:#aaa; margin-bottom:1rem;">Secure the complete brand across Web2 and AI sectors.</p>
+                <a href="mailto:joshua369x@gmail.com?subject=Offer%20for%20Bot0x%20Bundle" class="btn btn-bundle">Acquire Bundle</a>
+            </div>
+
+            <!-- .AI -->
+            <div class="price-card">
+                <div class="domain-name">bot0x.ai</div>
+                <div style="font-size:0.8rem; color:#666;">INTELLIGENCE LAYER</div>
+                <div class="price-val">$42,000</div>
+                <a href="https://www.afternic.com/domain/bot0x.ai" target="_blank" class="btn btn-single">Buy .AI</a>
+            </div>
+
+        </div>
+
+        <footer>
+            <p>
+                SELLER CONTACT: <span class="email-copy" onclick="copyEmail(this)">joshua369x@gmail.com</span>
+            </p>
+            <p style="margin-top:1rem; opacity:0.5;">
+                &copy; 2026 Bot0x Protocols. Decentralizing Artificial Intelligence.
+            </p>
+        </footer>
+
     </div>
 
     <script>
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
-        const email = 'joshua369x' + '@' + 'gmail.com';
-        const subject = '?subject=Inquiry: bot0x.com';
-        const mailto = 'mailto:' + email + subject;
-        document.querySelector('.email-link').href = mailto;
-        document.getElementById('email-display').textContent = email;
+        /* --- BACKGROUND ANIMATION: HEX RAIN --- */
+        const canvas = document.getElementById('hash-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const chars = "0x123456789ABCDEF";
+        const columns = Math.floor(width / 25);
+        const drops = [];
+        for(let i=0; i<columns; i++) drops[i] = Math.random() * -100;
+
+        function draw() {
+            ctx.fillStyle = "rgba(3, 3, 5, 0.1)"; // Trails
+            ctx.fillRect(0, 0, width, height);
+            
+            ctx.font = "14px 'JetBrains Mono'";
+            
+            for(let i=0; i<drops.length; i++) {
+                const text = chars.charAt(Math.floor(Math.random()*chars.length));
+                
+                // Color logic: mostly purple/dim, occasionally bright cyan or green
+                const rand = Math.random();
+                if(rand > 0.98) ctx.fillStyle = "#00ff9d"; // Green value
+                else if(rand > 0.95) ctx.fillStyle = "#00f3ff"; // Cyan AI
+                else ctx.fillStyle = "#4a2b8a"; // Purple Eth (dim)
+
+                ctx.fillText(text, i*25, drops[i]*25);
+                
+                if(drops[i]*25 > height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(draw, 50);
+
+        /* --- EMAIL COPY --- */
+        function copyEmail(span) {
+            navigator.clipboard.writeText("joshua369x@gmail.com");
+            const original = span.innerText;
+            span.innerText = "[ COPIED ]";
+            span.style.color = "#00ff9d";
+            span.style.borderColor = "#00ff9d";
+            setTimeout(() => {
+                span.innerText = original;
+                span.style.color = "#666";
+                span.style.borderColor = "#666";
+            }, 2000);
+        }
     </script>
 </body>
 </html>
