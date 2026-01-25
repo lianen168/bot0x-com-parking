@@ -100,7 +100,7 @@
         .token-item strong { color: var(--eth-purple); }
         .token-item.stable strong { color: var(--money-green); }
 
-        /* --- MATRIX GRID --- */
+        /* --- MATRIX GRID (HOVER INTERACTIONS) --- */
         .grid {
             display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
             gap: 1.5rem; margin-bottom: 4rem;
@@ -110,10 +110,10 @@
             background: var(--glass-bg); border: 1px solid var(--border-base);
             padding: 2rem; border-radius: 6px; position: relative; overflow: hidden;
             transition: all 0.2s ease-out; display: flex; flex-direction: column; backdrop-filter: blur(15px);
-            cursor: pointer;
+            cursor: default; /* Not a link, but interactive */
         }
         
-        /* Mirror Laser Effect */
+        /* Mirror Laser Effect Base */
         .card::before {
             content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
             border-radius: 6px; padding: 1px; 
@@ -121,23 +121,44 @@
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
         }
-        
-        .card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.3); }
 
-        /* --- ACTIVE STATES (Triggered by Click) --- */
-        .card.active-green { border-color: var(--money-green) !important; box-shadow: 0 0 30px rgba(0, 255, 157, 0.4) !important; transform: scale(1.02); }
-        .card.active-red { border-color: var(--alert-red) !important; box-shadow: 0 0 30px rgba(255, 51, 102, 0.4) !important; transform: scale(1.02); }
-        .card.active-purple { border-color: var(--eth-purple) !important; box-shadow: 0 0 30px rgba(140, 82, 255, 0.4) !important; transform: scale(1.02); }
-        .card.active-cyan { border-color: var(--ai-cyan) !important; box-shadow: 0 0 30px rgba(0, 243, 255, 0.4) !important; transform: scale(1.02); }
+        /* --- HOVER STATES (COLOR CODED) --- */
+        
+        /* 1. Purple Cards */
+        .card.hover-purple:hover { 
+            border-color: var(--eth-purple); 
+            box-shadow: 0 0 30px rgba(140, 82, 255, 0.4); 
+            transform: scale(1.02);
+        }
+
+        /* 2. Green Cards */
+        .card.hover-green:hover { 
+            border-color: var(--money-green); 
+            box-shadow: 0 0 30px rgba(0, 255, 157, 0.4); 
+            transform: scale(1.02);
+        }
+
+        /* 3. Red Cards */
+        .card.hover-red:hover { 
+            border-color: var(--alert-red); 
+            box-shadow: 0 0 30px rgba(255, 51, 102, 0.4); 
+            transform: scale(1.02);
+        }
+
+        /* 4. Cyan Cards */
+        .card.hover-cyan:hover { 
+            border-color: var(--ai-cyan); 
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.4); 
+            transform: scale(1.02);
+        }
+
 
         .card-header { display: flex; align-items: center; gap: 15px; margin-bottom: 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 1rem; z-index: 1; }
         .card-title { font-family: 'Space Grotesk'; font-size: 1.2rem; font-weight: 700; color: #fff; }
         .card-desc { font-family: 'Rajdhani'; font-size: 1rem; color: #b0c4de; line-height: 1.5; z-index: 1; }
 
-        /* ANIMATION ICONS */
+        /* ANIMATION ICONS (Same as before) */
         .anim-icon { width: 40px; height: 40px; position: relative; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.3); border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); }
-
-        /* Icon CSS (Same as before) */
         .wallet-shape { width: 20px; height: 16px; border: 2px solid var(--eth-purple); border-radius: 2px; position: relative; }
         .coin { width: 6px; height: 6px; background: var(--money-green); border-radius: 50%; position: absolute; top: -4px; right: -4px; animation: drop-coin 1.5s infinite; }
         @keyframes drop-coin { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(10px); opacity: 0; } }
@@ -174,6 +195,8 @@
         .domain-name { font-family: 'Space Grotesk'; font-size: 1.5rem; color: #fff; margin-bottom: 0.5rem; }
         .price-val { font-family: 'JetBrains Mono'; font-size: 2rem; font-weight: 700; margin: 1rem 0; color: #fff; }
         .old-price { text-decoration: line-through; color: #666; font-size: 1.2rem; display: block; margin-bottom: 5px; }
+        
+        .financing-info { font-family: 'Rajdhani'; font-size: 0.9rem; color: var(--money-green); margin-bottom: 1.5rem; display: block; }
         
         .btn { padding: 1rem; text-decoration: none; text-transform: uppercase; font-weight: 700; font-family: 'JetBrains Mono'; letter-spacing: 1px; transition: 0.3s; border: 1px solid; display: block; margin-top: auto; }
         .btn-single { color: #888; border-color: #444; }
@@ -221,11 +244,11 @@
             <div class="token-item"><strong>SOL</strong> (Speed)</div>
         </div>
 
-        <!-- 6 SECTOR MATRIX (Clickable Interactions) -->
+        <!-- 6 SECTOR MATRIX (HOVER EFFECTS) -->
         <div class="grid">
             
             <!-- 1. Agent Wallets (PURPLE) -->
-            <div class="card" onclick="flashCard(this, 'active-purple')">
+            <div class="card hover-purple">
                 <div class="card-header">
                     <div class="anim-icon"><div class="wallet-shape"><div class="coin"></div></div></div>
                     <div class="card-title">Autonomous Wallets</div>
@@ -234,7 +257,7 @@
             </div>
 
             <!-- 2. AI DeFi (GREEN) -->
-            <div class="card" onclick="flashCard(this, 'active-green')">
+            <div class="card hover-green">
                 <div class="card-header">
                     <div class="anim-icon"><div class="chart-line"><div class="bar b1"></div><div class="bar b2"></div><div class="bar b3"></div></div></div>
                     <div class="card-title" style="color:var(--money-green)">AI DeFi / AgentFi</div>
@@ -243,7 +266,7 @@
             </div>
 
             <!-- 3. Protocol X402 (RED) -->
-            <div class="card" onclick="flashCard(this, 'active-red')">
+            <div class="card hover-red">
                 <div class="card-header">
                     <div class="anim-icon"><div class="error-code">X402</div></div>
                     <div class="card-title" style="color:var(--alert-red)">Protocol X402</div>
@@ -252,7 +275,7 @@
             </div>
 
             <!-- 4. DAO Governance (CYAN) -->
-            <div class="card" onclick="flashCard(this, 'active-cyan')">
+            <div class="card hover-cyan">
                 <div class="card-header">
                     <div class="anim-icon"><div class="vote-circle"></div></div>
                     <div class="card-title">Bot Governance</div>
@@ -261,7 +284,7 @@
             </div>
 
             <!-- 5. Security (CYAN) -->
-            <div class="card" onclick="flashCard(this, 'active-cyan')">
+            <div class="card hover-cyan">
                 <div class="card-header">
                     <div class="anim-icon"><div class="contract-doc"><div class="scan-line"></div></div></div>
                     <div class="card-title">Sentinel AI</div>
@@ -270,7 +293,7 @@
             </div>
 
             <!-- 6. Generative Assets (PURPLE) -->
-            <div class="card" onclick="flashCard(this, 'active-purple')">
+            <div class="card hover-purple">
                 <div class="card-header">
                     <div class="anim-icon"><div class="gem"></div></div>
                     <div class="card-title">Generative Assets</div>
@@ -287,6 +310,7 @@
                 <div class="domain-name">bot0x.com</div>
                 <div style="font-size:0.8rem; color:#666;">COMMERCIAL LAYER</div>
                 <div class="price-val">$42,000</div>
+                <span class="financing-info">12-Month Financing (Contact Owner)</span>
                 <a href="https://www.afternic.com/domain/bot0x.com" target="_blank" class="btn btn-single">Buy .COM</a>
             </div>
 
@@ -297,8 +321,7 @@
                     <span class="old-price">$84,000</span>
                     $70,000
                 </div>
-                <p style="font-size:0.8rem; color:#aaa; margin-bottom:1rem;">Dominate the intersection of AI and Web3.</p>
-                <!-- JS Copy Logic -->
+                <span class="financing-info" style="color:#000;">12-Month Financing Available</span>
                 <a href="javascript:void(0)" onclick="copyBundleEmail(this)" class="btn btn-bundle">Acquire Bundle</a>
             </div>
 
@@ -306,6 +329,7 @@
                 <div class="domain-name">bot0x.ai</div>
                 <div style="font-size:0.8rem; color:#666;">INTELLIGENCE LAYER</div>
                 <div class="price-val">$42,000</div>
+                <span class="financing-info">12-Month Financing (Contact Owner)</span>
                 <a href="https://www.afternic.com/domain/bot0x.ai" target="_blank" class="btn btn-single">Buy .AI</a>
             </div>
 
@@ -323,40 +347,21 @@
     </div>
 
     <script>
-        /* --- FLASH CARD INTERACTION --- */
-        function flashCard(element, activeClass) {
-            // Remove active class from all cards first
-            document.querySelectorAll('.card').forEach(c => {
-                c.classList.remove('active-green', 'active-red', 'active-purple', 'active-cyan');
-            });
-            
-            // Add the specific class to the clicked card
-            element.classList.add(activeClass);
-            
-            // Remove it after 1 second for a "flash" effect (optional, or keep it)
-            // Uncomment next line if you want it to fade out
-            setTimeout(() => element.classList.remove(activeClass), 1000);
-        }
-
         /* --- BUNDLE EMAIL COPY --- */
         function copyBundleEmail(btn) {
             navigator.clipboard.writeText("joshua369x@gmail.com");
             
-            // If it's the button
             if(btn.classList.contains('btn-bundle')) {
                 const originalText = btn.innerText;
                 btn.innerText = "EMAIL COPIED!";
                 btn.style.background = "#fff";
                 btn.style.color = "#000";
-                
                 setTimeout(() => {
                     btn.innerText = originalText;
                     btn.style.background = "var(--ai-cyan)";
                     btn.style.color = "#000";
                 }, 2000);
-            } 
-            // If it's the footer text
-            else {
+            } else {
                 const originalText = btn.innerText;
                 btn.innerText = "[ COPIED ]";
                 btn.style.color = "#00ff9d";
